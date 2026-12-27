@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.tomorrow-brush {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+  color: #A3E635;
+  transform: rotate(-2deg);
+  padding-bottom: 12px;
+}
+
+.tomorrow-brush::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  bottom: 3px;
+  width: 100%;
+  height: 7px;
+  background: #A3E635;
+  border-radius: 100%;
+  transform: rotate(-2deg) skewX(-20deg);
+  clip-path: polygon(0 45%, 25% 20%, 55% 30%, 80% 10%, 100% 35%,
+      100% 75%, 70% 55%, 35% 75%, 0 85%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #17251e;
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a3e635;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle architectural grid texture for industrial sections */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 107, 69, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 107, 69, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+
+/* .tomorrow-brush {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.1em;
+}
+
+.tomorrow-brush::after {
+  content: '';
+  position: absolute;
+  left: 1%;
+  right: -1%;
+  bottom: -0.04em;
+  height: 0.2em;
+  border-top: clamp(2.5px, 0.075em, 4px) solid #a3e635;
+  border-radius: 52% 48% 0 0 / 100% 100% 0 0;
+  transform: rotate(-1.8deg);
+  opacity: 0.94;
+  pointer-events: none;
+} */
